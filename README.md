@@ -42,6 +42,7 @@ El código está organizado de forma modular, con un proyecto independiente por 
 | [`24_consumir_api/`](./24_consumir_api/) | 24. Consumir la API REST desde Vue | axios, variables de entorno `VITE_`, `normalizarError` y notas (listar, crear y borrar) en dos vistas de HTML sencillo con Vue Router, sin Vuetify |
 | [`25_tabla_paginada/`](./25_tabla_paginada/) | 25. Listados paginados | Documentos en `v-data-table-server`: paginación y orden en el servidor con `v-model` de la tabla y `watch` para repetir la petición |
 | [`26_autenticacion_jwt/`](./26_autenticacion_jwt/) | 26. Autenticación JWT en Vue | Login contra DocuMind, store de sesión con Pinia, interceptor de axios que añade el token, guarda de Vue Router y creación de documentos |
+| [`27_subida_archivos/`](./27_subida_archivos/) | 27. Subida de archivos desde Vue | `FormData`, progreso con `onUploadProgress`, `<v-file-upload>` y regla de tipo y tamaño |
 | [`backend_documind/`](./backend_documind/) | **Proyecto Final Integrador (DocuMind)** | API REST completa del curso y backend del bloque de Vue: Auth JWT + Roles, MongoDB/Mongoose, subida de PDFs, búsqueda léxica y semántica, RAG con *streaming*, Socket.IO, Zod, OpenAPI/Swagger, Pino y tests con Vitest. Su [`README`](./backend_documind/README.md) explica cómo arrancarlo |
 | [`plantilla_vuetify/`](./plantilla_vuetify/) | Plantilla (sin capítulo) | Proyecto base con Vuetify 4 y Vue Router 5: menú arriba con dos rutas, menú lateral en móvil con `useDisplay()` y vistas que se reorganizan con `v-row` y `v-col` |
 
