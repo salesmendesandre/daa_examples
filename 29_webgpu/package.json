@@ -1,0 +1,22 @@
+{
+  "name": "29_webgpu",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "@mdi/font": "^7.4.47",
+    "vue": "^3.5.24",
+    "vuetify": "^4.3.3"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.9",
+    "vite": "^8.1.0",
+    "vite-plugin-vuetify": "^2.1.3"
+  }
+}
