@@ -45,6 +45,7 @@ El código está organizado de forma modular, con un proyecto independiente por 
 | [`27_subida_archivos/`](./27_subida_archivos/) | 27. Subida de archivos desde Vue | `FormData`, progreso con `onUploadProgress`, `<v-file-upload>` y regla de tipo y tamaño |
 | [`28_socket_io/`](./28_socket_io/) | 28. Tiempo real con Socket.IO en Vue | `socket.io-client`, una conexión ligada a la sesión, listado en directo con aviso y chat con presencia |
 | [`29_webgpu/`](./29_webgpu/) | 29. IA en el navegador con WebGPU | Detección de WebGPU con alternativa en CPU, carga de SmolLM2 (texto) y SmolVLM (imagen) con Transformers.js en Web Workers y preguntas a cada modelo |
+| [`30_despliegue_pwa/`](./30_despliegue_pwa/) | 30. Build, despliegue y PWA | `vite build`, rutas bajo demanda, GitHub Pages con Actions y `vite-plugin-pwa` (manifiesto, precaché del *app shell*, uso sin conexión) contra el backend compartido del curso |
 | [`backend_documind/`](./backend_documind/) | **Proyecto Final Integrador (DocuMind)** | API REST completa del curso y backend del bloque de Vue: Auth JWT + Roles, MongoDB/Mongoose, subida de PDFs, búsqueda léxica y semántica, RAG con *streaming*, Socket.IO, Zod, OpenAPI/Swagger, Pino y tests con Vitest. Su [`README`](./backend_documind/README.md) explica cómo arrancarlo |
 | [`plantilla_vuetify/`](./plantilla_vuetify/) | Plantilla (sin capítulo) | Proyecto base con Vuetify 4 y Vue Router 5: menú arriba con dos rutas, menú lateral en móvil con `useDisplay()` y vistas que se reorganizan con `v-row` y `v-col` |
 

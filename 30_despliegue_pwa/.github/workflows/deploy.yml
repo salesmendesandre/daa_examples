@@ -1,0 +1,77 @@
+# Compila el frontend de DocuMind y lo publica en GitHub Pages en cada push a main.
+# Pensado para un repositorio cuya RAÍZ es este proyecto (package.json en la raíz).
+#
+# Antes del primer despliegue, en GitHub:
+#   1. Settings → Pages → Build and deployment → Source: «GitHub Actions».
+#   2. Settings → Secrets and variables → Actions → pestaña Variables → New repository variable:
+#      VITE_API_URL = https://documind.salesmendes.com/api (el backend compartido del curso)
+name: Desplegar en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  # Permite lanzarlo a mano desde la pestaña Actions
+  workflow_dispatch:
+
+# Permisos mínimos del GITHUB_TOKEN: leer el código y publicar en Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Un solo despliegue a la vez; si llega otro push, se cancela el que estaba en curso
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v7
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Configurar Pages
+        id: pages
+        uses: actions/configure-pages@v6
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Compilar
+        run: |
+          if [ -z "$VITE_API_URL" ]; then
+            echo "::error::Falta la variable VITE_API_URL (Settings → Secrets and variables → Actions → Variables)"
+            exit 1
+          fi
+          npm run build
+        env:
+          # Variable del repositorio (no es un secreto: acabará dentro del JavaScript público)
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
+          # "/<repositorio>/" en una página de proyecto; "/" en usuario.github.io o dominio propio
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+
+      - name: Copiar index.html como 404.html (rutas del modo history)
+        run: cp dist/index.html dist/404.html
+
+      - name: Subir el artefacto
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar en GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

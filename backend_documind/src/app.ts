@@ -15,6 +15,12 @@ import openApiSpec from "./docs/openapi.json" with { type: "json" };
 
 export const app = express();
 
+// Detrás de un proxy (nginx), la IP del cliente llega en X-Forwarded-For: sin esto, el límite
+// de peticiones contaría a todos los usuarios como si fueran uno solo (la IP del proxy)
+if (process.env.TRUST_PROXY) {
+  app.set("trust proxy", Number(process.env.TRUST_PROXY));
+}
+
 // 1. Cabeceras de seguridad
 app.use(helmet());
 
@@ -29,7 +35,8 @@ app.use(pinoHttp({ logger }));
 // 4. Rate Limiting
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: 200,
+  // En un servidor compartido por una clase (todos tras la misma IP) conviene subirlo
+  max: Number(process.env.RATE_LIMIT_MAX ?? 200),
   standardHeaders: true,
   legacyHeaders: false
 });

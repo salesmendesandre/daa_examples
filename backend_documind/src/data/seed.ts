@@ -16,7 +16,8 @@ import { logger } from "../config/logger.js";
  *   luis@documind.test  / Luis12345!   (rol user)
  */
 export const DEMO_USERS = [
-  { email: "admin@documind.test", password: "Admin1234!", fullName: "Admin DocuMind", role: "admin" },
+  // En un servidor compartido, SEED_ADMIN_PASSWORD evita usar la contraseña publicada en el README
+  { email: "admin@documind.test", password: process.env.SEED_ADMIN_PASSWORD ?? "Admin1234!", fullName: "Admin DocuMind", role: "admin" },
   { email: "ana@documind.test", password: "Ana12345!", fullName: "Ana García", role: "user" },
   { email: "luis@documind.test", password: "Luis12345!", fullName: "Luis Pérez", role: "user" }
 ] as const;
